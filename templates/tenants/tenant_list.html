@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% trans "Каталог" %} - Samarqand City Mall{% endblock %}
+
+{% block content %}
+<section class="tenant-list section">
+    <div class="container">
+        <h1 class="page-title">{% trans "Каталог" %}</h1>
+        
+        <!-- Filters -->
+        <div class="filters">
+            <div class="filters__inner">
+                <!-- Category Filter -->
+                <div class="filter-group">
+                    <label>{% trans "Категория" %}:</label>
+                    <select class="filter-select" name="category" onchange="this.form.submit()">
+                        <option value="">{% trans "Все категории" %}</option>
+                        {% for category in categories %}
+                        <option value="{{ category.slug }}" {% if current_category == category.slug %}selected{% endif %}>
+                            {{ category.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <!-- Floor Filter -->
+                <div class="filter-group">
+                    <label>{% trans "Этаж" %}:</label>
+                    <select class="filter-select" name="floor" onchange="this.form.submit()">
+                        <option value="">{% trans "Все этажи" %}</option>
+                        {% for floor in floors %}
+                        <option value="{{ floor }}" {% if current_floor == floor|stringformat:"s" %}selected{% endif %}>
+                            {{ floor }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <!-- Search -->
+                <div class="filter-group filter-group--search">
+                    <input type="text" name="search" class="filter-input" 
+                           placeholder="{% trans 'Поиск...' %}" 
+                           value="{{ search_query }}">
+                    <button type="submit" class="btn btn--primary">{% trans "Найти" %}</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tenants Grid -->
+        <div class="tenants__grid">
+            {% for tenant in tenants %}
+            <div class="tenant-card">
+                <a href="{{ tenant.get_absolute_url }}" class="tenant-card__link">
+                    <div class="tenant-card__logo">
+                        <img src="{{ tenant.logo.url }}" alt="{{ tenant.name }}">
+                    </div>
+                    <h3 class="tenant-card__name">{{ tenant.name }}</h3>
+                    <div class="tenant-card__meta">
+                        <span class="tenant-card__floor">{% trans "Этаж" %} {{ tenant.floor }}</span>
+                        {% if tenant.categories.all %}
+                        <span class="tenant-card__categories">
+                            {% for category in tenant.categories.all %}
+                                {{ category.name }}{% if not forloop.last %}, {% endif %}
+                            {% endfor %}
+                        </span>
+                        {% endif %}
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+            <div class="empty-state">
+                <p>{% trans "По вашему запросу ничего не найдено." %}</p>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Pagination -->
+        {% if is_paginated %}
+        <div class="pagination">
+            {% if page_obj.has_previous %}
+            <a href="?page=1" class="pagination__link">{% trans "Первая" %}</a>
+            <a href="?page={{ page_obj.previous_page_number }}" class="pagination__link">{% trans "Предыдущая" %}</a>
+            {% endif %}
+            
+            <span class="pagination__current">
+                {% trans "Страница" %} {{ page_obj.number }} {% trans "из" %} {{ page_obj.paginator.num_pages }}
+            </span>
+            
+            {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}" class="pagination__link">{% trans "Следующая" %}</a>
+            <a href="?page={{ page_obj.paginator.num_pages }}" class="pagination__link">{% trans "Последняя" %}</a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+

@@ -1,0 +1,351 @@
+/* components/header.css - Стили для шапки сайта */
+
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    transition: background-color 300ms ease-in-out, box-shadow 300ms ease-in-out;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+}
+
+/* Стиль для шапки после прокрутки */
+.site-header.scrolled {
+    background-color: var(--color-surface);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Логотип */
+.site-header__logo {
+    display: flex;
+    align-items: center;
+}
+
+.site-header__logo a {
+    text-decoration: none;
+    color: var(--color-dark);
+}
+
+.site-header__logo img {
+    height: 50px;
+    width: auto;
+}
+
+/* Навигация */
+.site-header__nav {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    justify-content: center;
+}
+
+.site-header__nav .nav-list {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+
+.site-header__nav .nav-list li {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.site-header__nav a {
+    color: var(--color-dark);
+    font-weight: 500;
+    font-size: 16px;
+    position: relative;
+    padding-bottom: 5px;
+    border-bottom: 2px solid transparent;
+    transition: var(--transition-smooth);
+    text-decoration: none;
+}
+
+.site-header__nav a:hover {
+    border-bottom-color: var(--color-accent-rose);
+    color: var(--color-dark);
+}
+
+/* Правая часть хедера */
+.site-header__right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.site-header__hours {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+}
+
+/* Кнопка поиска */
+.site-header__search-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    color: var(--color-text-primary);
+    transition: var(--transition-smooth);
+    display: flex;
+    align-items: center;
+}
+
+.site-header__search-btn:hover {
+    color: var(--color-accent);
+}
+
+/* Переключатель языков */
+.site-header__lang {
+    position: relative;
+}
+
+.lang-switcher {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: none;
+    border: 1px solid var(--color-border);
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: var(--transition-smooth);
+    color: var(--color-dark);
+}
+
+.lang-switcher:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.lang-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 10px;
+    background: var(--color-surface);
+    border-radius: 5px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    min-width: 150px;
+}
+
+.lang-dropdown.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.lang-dropdown form {
+    padding: 0;
+    margin: 0;
+}
+
+.lang-dropdown button {
+    display: block;
+    width: 100%;
+    padding: 10px 20px;
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    color: var(--color-dark);
+}
+
+.lang-dropdown button:hover {
+    background-color: var(--color-bg);
+    color: var(--color-accent);
+}
+
+/* Гамбургер меню (мобильная версия) */
+.site-header__burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.site-header__burger span {
+    width: 25px;
+    height: 3px;
+    background-color: var(--color-text-primary);
+    transition: var(--transition-smooth);
+    display: block;
+}
+
+.site-header__burger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(8px, 8px);
+}
+
+.site-header__burger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.site-header__burger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -6px);
+}
+
+/* Оверлей поиска */
+.search-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.search-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.search-overlay__inner {
+    position: relative;
+    width: 90%;
+    max-width: 600px;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+}
+
+.search-input {
+    flex: 1;
+    padding: 20px;
+    font-size: 24px;
+    border: none;
+    border-radius: 5px;
+    font-family: var(--font-sans);
+}
+
+.search-submit {
+    background-color: var(--color-accent);
+    border: none;
+    padding: 20px 30px;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+    transition: var(--transition-smooth);
+    display: flex;
+    align-items: center;
+}
+
+.search-submit:hover {
+    background-color: var(--color-accent-hover);
+}
+
+.search-close {
+    position: absolute;
+    top: -50px;
+    right: 0;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+/* Мобильное меню */
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 80%;
+    max-width: 400px;
+    height: 100%;
+    background-color: var(--color-surface);
+    z-index: 1500;
+    transition: right 0.3s ease;
+    box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+}
+
+.mobile-menu.active {
+    right: 0;
+}
+
+.mobile-nav ul {
+    list-style: none;
+    padding: 80px 30px 30px;
+    margin: 0;
+}
+
+.mobile-nav li {
+    margin-bottom: 20px;
+    list-style: none;
+}
+
+.mobile-nav a {
+    display: block;
+    padding: 15px 0;
+    font-size: 18px;
+    font-weight: 500;
+    border-bottom: 1px solid var(--color-border);
+    text-decoration: none;
+    color: var(--color-dark);
+}
+
+.mobile-nav a:hover {
+    color: var(--color-accent);
+}
+
+/* Отступ для контента (чтобы не перекрывался fixed header) */
+body {
+    padding-top: 80px;
+}
+
+/* Медиа-запросы */
+@media (max-width: 1024px) {
+    .site-header__nav {
+        gap: 20px;
+    }
+    
+    .site-header__nav .nav-list {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .site-header {
+        padding: 15px 20px;
+    }
+    
+    .site-header__nav,
+    .site-header__hours {
+        display: none;
+    }
+    
+    .site-header__burger {
+        display: flex;
+    }
+    
+    body {
+        padding-top: 70px;
+    }
+}

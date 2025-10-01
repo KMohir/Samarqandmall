@@ -1,0 +1,102 @@
+{% load static %}
+{% load i18n %}
+
+<header class="site-header" id="header">
+    <!-- Logo -->
+    <div class="site-header__logo">
+        <a href="{% url 'content:home' %}">
+            <span style="font-family: var(--font-serif); font-size: 24px; font-weight: 700; color: var(--color-dark);">
+                Samarqand City Mall
+            </span>
+        </a>
+    </div>
+    
+    <!-- Navigation (Desktop) -->
+    <nav class="site-header__nav">
+                <ul class="nav-list">
+                    <li><a href="{% url 'content:scheme' %}">{% trans "Схема" %}</a></li>
+                    <li><a href="{% url 'tenants:shop_list' %}">{% trans "Магазины" %}</a></li>
+                    <li><a href="{% url 'tenants:restaurant_list' %}">{% trans "Рестораны" %}</a></li>
+                    <li><a href="{% url 'tenants:entertainment_list' %}">{% trans "Развлечения" %}</a></li>
+                    <li><a href="{% url 'content:news_list' %}">{% trans "Новости" %}</a></li>
+                    <li><a href="{% url 'content:parking' %}">{% trans "Парковка" %}</a></li>
+                    <li><a href="{% url 'content:how2get' %}">{% trans "Как добраться" %}</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Right Side -->
+            <div class="site-header__right">
+                <!-- Working Hours -->
+                <div class="site-header__hours">
+                    <span>{% trans "Ежедневно" %}: 10:00 - 22:00</span>
+                </div>
+                
+                <!-- Search Icon -->
+                <button class="site-header__search-btn" id="searchBtn">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM18 18l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                
+                <!-- Language Switcher -->
+                <div class="site-header__lang">
+                    <button class="lang-switcher" id="langBtn">
+                        <span>{{ LANGUAGE_CODE|upper }}</span>
+                        <svg width="12" height="8" viewBox="0 0 12 8" fill="none">
+                            <path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="lang-dropdown" id="langDropdown">
+                        {% get_current_language as CURRENT_LANGUAGE %}
+                        {% get_available_languages as LANGUAGES %}
+                        {% for lang_code, lang_name in LANGUAGES %}
+                            {% if lang_code != CURRENT_LANGUAGE %}
+                                <form action="{% url 'set_language' %}" method="post">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="language" value="{{ lang_code }}">
+                                    <button type="submit">{{ lang_name }}</button>
+                                </form>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <!-- Mobile Menu Toggle -->
+                <button class="site-header__burger" id="burgerBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+    
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-overlay__inner">
+            <form action="{% url 'tenants:shop_list' %}" method="get" class="search-form">
+                <input type="text" name="search" placeholder="{% trans 'Поиск...' %}" class="search-input">
+                <button type="submit" class="search-submit">
+                    <svg width="24" height="24" viewBox="0 0 20 20" fill="none">
+                        <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM18 18l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </form>
+            <button class="search-close" id="searchClose">&times;</button>
+        </div>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <nav class="mobile-nav">
+            <ul>
+                <li><a href="{% url 'content:scheme' %}">{% trans "Схема" %}</a></li>
+                <li><a href="{% url 'tenants:shop_list' %}">{% trans "Магазины" %}</a></li>
+                <li><a href="{% url 'tenants:restaurant_list' %}">{% trans "Рестораны" %}</a></li>
+                <li><a href="{% url 'tenants:entertainment_list' %}">{% trans "Развлечения" %}</a></li>
+                <li><a href="{% url 'content:news_list' %}">{% trans "Новости" %}</a></li>
+                <li><a href="{% url 'content:parking' %}">{% trans "Парковка" %}</a></li>
+                <li><a href="{% url 'content:how2get' %}">{% trans "Как добраться" %}</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+

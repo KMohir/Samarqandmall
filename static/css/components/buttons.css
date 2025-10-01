@@ -1,0 +1,127 @@
+/* components/buttons.css - Стили для кнопок */
+
+/* ==================== Базовые стили кнопок ==================== */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 30px; /* Полностью скругленные края */
+    font-weight: 500;
+    font-size: 16px;
+    transition: var(--transition-smooth);
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    text-align: center;
+    text-decoration: none;
+}
+
+/* ==================== Основная кнопка ==================== */
+.btn--primary,
+.btn-primary {
+    background-color: var(--color-accent-rose);
+    color: var(--color-dark);
+    border-color: var(--color-accent-rose);
+}
+
+.btn--primary:hover,
+.btn-primary:hover {
+    background-color: var(--color-accent-rose-hover);
+    border-color: var(--color-accent-rose-hover);
+    transform: scale(1.05);
+}
+
+/* ==================== Вторичная кнопка ==================== */
+.btn--secondary,
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-dark);
+    border-color: var(--color-accent-rose);
+}
+
+.btn--secondary:hover,
+.btn-secondary:hover {
+    background-color: var(--color-accent-rose);
+    color: var(--color-dark);
+}
+
+/* ==================== Большая кнопка ==================== */
+.btn--large {
+    padding: 16px 32px;
+    font-size: 18px;
+}
+
+/* ==================== Маленькая кнопка ==================== */
+.btn--small {
+    padding: 8px 16px;
+    font-size: 14px;
+}
+
+/* ==================== Полная ширина ==================== */
+.btn--block {
+    display: block;
+    width: 100%;
+}
+
+/* ==================== Кнопка с иконкой ==================== */
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* ==================== Отключенная кнопка ==================== */
+.btn:disabled,
+.btn--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* ==================== Группа кнопок ==================== */
+.btn-group {
+    display: flex;
+    gap: 15px;
+}
+
+/* ==================== Анимация загрузки ==================== */
+.btn--loading {
+    position: relative;
+    color: transparent;
+    pointer-events: none;
+}
+
+.btn--loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 50%;
+    left: 50%;
+    margin-left: -10px;
+    margin-top: -10px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ==================== Медиа-запросы ==================== */
+@media (max-width: 768px) {
+    .btn-group {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+}
+

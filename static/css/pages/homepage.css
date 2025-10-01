@@ -1,0 +1,238 @@
+/* pages/homepage.css - Специальные стили для главной страницы */
+
+/* ==================== Hero Section ==================== */
+.hero-section {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), 
+                url('/static/images/hero-bg.jpg') no-repeat center center/cover;
+    color: var(--color-dark);
+    text-align: center;
+    padding: 0 5%;
+}
+
+.hero-section h1 {
+    font-size: 72px;
+    font-weight: 600;
+    max-width: 800px;
+    line-height: 1.1;
+    margin-bottom: 30px;
+}
+
+.hero-section p {
+    font-size: 24px;
+    max-width: 600px;
+    margin-bottom: 40px;
+}
+
+/* ==================== Category Section ==================== */
+.category-section {
+    padding: 80px 5%;
+    background-color: var(--color-bg);
+}
+
+.category-grid {
+    grid-template-columns: repeat(4, 1fr); /* 4 колонки */
+    gap: 25px;
+}
+
+.category-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain; /* Чтобы иконка не искажалась */
+    margin-bottom: 15px;
+}
+
+/* ==================== News Section ==================== */
+.news-section {
+    padding: 80px 5%;
+    background-color: var(--color-surface);
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr; /* Асимметричная сетка */
+    grid-template-rows: repeat(2, auto);
+    gap: 25px;
+}
+
+.news-card {
+    background-color: var(--color-bg); /* Фон чуть темнее белого */
+    border-radius: 20px;
+    overflow: hidden; /* Скрыть выходящее за рамки изображение */
+    transition: var(--transition-smooth);
+}
+
+.news-card:hover {
+    transform: scale(1.03);
+}
+
+.news-card.large {
+    grid-row: span 2; /* Большая карточка занимает 2 строки */
+}
+
+.news-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.news-card-content {
+    padding: 25px;
+}
+
+.news-card-date {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    margin-bottom: 10px;
+    display: block;
+}
+
+.news-card-title {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: var(--color-dark);
+}
+
+.news-card-link {
+    font-weight: 500;
+    color: var(--color-dark);
+    text-decoration: none;
+}
+
+.news-card-link:hover {
+    color: var(--color-accent-rose);
+}
+
+/* ==================== Featured Section ==================== */
+.featured-section {
+    padding: 80px 5%;
+    background-color: var(--color-bg);
+}
+
+.featured-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.featured-card {
+    background-color: var(--color-surface);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+    transition: var(--transition-smooth);
+}
+
+.featured-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.featured-card__image {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+}
+
+.featured-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.featured-card:hover .featured-card__image img {
+    transform: scale(1.1);
+}
+
+.featured-card__content {
+    padding: 25px;
+}
+
+.featured-card__title {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+/* ==================== CTA Section ==================== */
+.cta-section {
+    padding: 100px 5%;
+    background-color: var(--color-accent-rose);
+    text-align: center;
+}
+
+.cta-section h2 {
+    font-size: 56px;
+    color: var(--color-dark);
+    margin-bottom: 30px;
+}
+
+.cta-section p {
+    font-size: 20px;
+    color: var(--color-dark);
+    margin-bottom: 40px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ==================== Медиа-запросы ==================== */
+@media (max-width: 1024px) {
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .news-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .news-card.large {
+        grid-row: span 1;
+    }
+    
+    .featured-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-section h1 {
+        font-size: 42px;
+    }
+    
+    .hero-section p {
+        font-size: 18px;
+    }
+    
+    .category-grid,
+    .news-grid,
+    .featured-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .category-section,
+    .news-section,
+    .featured-section {
+        padding: 60px 5%;
+    }
+    
+    .news-card.large {
+        grid-row: span 1;
+    }
+    
+    .cta-section {
+        padding: 60px 5%;
+    }
+    
+    .cta-section h2 {
+        font-size: 36px;
+    }
+}
+

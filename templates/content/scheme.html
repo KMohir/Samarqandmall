@@ -1,0 +1,246 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% trans "Схема ТРЦ" %} - Samarqand City Mall{% endblock %}
+
+{% block content %}
+<section class="scheme section">
+    <div class="container">
+        <h1 class="page-title">{% trans "Интерактивная схема торгового центра" %}</h1>
+        
+        <!-- Floor Selector -->
+        <div class="floor-selector">
+            {% for floor in floors %}
+            <button class="floor-btn {% if forloop.first %}active{% endif %}" 
+                    data-floor="{{ floor }}" 
+                    onclick="switchFloor({{ floor }})">
+                {% trans "Этаж" %} {{ floor }}
+            </button>
+            {% endfor %}
+        </div>
+        
+        <!-- Map Container -->
+        <div class="map-container">
+            <div id="map-svg" class="map-svg">
+                <!-- SVG карта ТРЦ будет здесь -->
+                <!-- Пример структуры SVG: -->
+                <svg width="1200" height="800" viewBox="0 0 1200 800">
+                    <!-- Пример полигона магазина -->
+                    <!--
+                    <polygon 
+                        id="shop-1" 
+                        class="map-polygon" 
+                        points="100,100 300,100 300,200 100,200"
+                        data-tenant-id="1"
+                        onclick="showTenantInfo(1)"
+                    />
+                    -->
+                    
+                    <text x="600" y="400" text-anchor="middle" font-size="24" fill="#6B6B6B">
+                        {% trans "Загрузка схемы..." %}
+                    </text>
+                </svg>
+            </div>
+            
+            <!-- Tenant Info Panel -->
+            <div id="tenant-info" class="tenant-info-panel" style="display: none;">
+                <button class="close-btn" onclick="closeTenantInfo()">×</button>
+                <div id="tenant-info-content">
+                    <!-- Информация о магазине будет загружаться через JavaScript -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Legend -->
+        <div class="map-legend">
+            <h3>{% trans "Условные обозначения" %}:</h3>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <span class="legend-color" style="background-color: #C9A97A;"></span>
+                    <span>{% trans "Магазины" %}</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background-color: #6B9BD1;"></span>
+                    <span>{% trans "Рестораны" %}</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background-color: #9B6BD1;"></span>
+                    <span>{% trans "Развлечения" %}</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background-color: #6BD19B;"></span>
+                    <span>{% trans "Услуги" %}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+// Данные арендаторов из Django
+const tenantsData = {{ tenants_json|safe }};
+const highlightLocation = "{{ highlight_location }}";
+
+// Переключение этажей
+function switchFloor(floorNumber) {
+    // Удаляем активный класс у всех кнопок
+    document.querySelectorAll('.floor-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    
+    // Добавляем активный класс нажатой кнопке
+    event.target.classList.add('active');
+    
+    // Фильтруем арендаторов по этажу
+    const floorsData = tenantsData.filter(t => t.floor === floorNumber);
+    
+    // Обновляем карту (здесь должна быть логика отрисовки SVG)
+    renderMap(floorsData);
+}
+
+// Отрисовка карты
+function renderMap(tenants) {
+    // Здесь должна быть логика отрисовки SVG карты
+    console.log('Rendering map for tenants:', tenants);
+}
+
+// Показать информацию о магазине
+function showTenantInfo(tenantId) {
+    const tenant = tenantsData.find(t => t.id === tenantId);
+    if (!tenant) return;
+    
+    const infoPanel = document.getElementById('tenant-info');
+    const infoContent = document.getElementById('tenant-info-content');
+    
+    infoContent.innerHTML = `
+        <h3>${tenant.name}</h3>
+        <p><strong>{% trans "Этаж" %}:</strong> ${tenant.floor}</p>
+        <p><strong>{% trans "Тип" %}:</strong> ${tenant.tenant_type}</p>
+        <a href="/tenants/${tenant.slug}/" class="btn btn--primary">{% trans "Подробнее" %}</a>
+    `;
+    
+    infoPanel.style.display = 'block';
+}
+
+// Закрыть панель информации
+function closeTenantInfo() {
+    document.getElementById('tenant-info').style.display = 'none';
+}
+
+// Подсветка локации из GET параметра
+if (highlightLocation) {
+    const element = document.querySelector(`[data-map-id="${highlightLocation}"]`);
+    if (element) {
+        element.classList.add('highlighted');
+        element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+}
+
+// Инициализация карты при загрузке
+document.addEventListener('DOMContentLoaded', function() {
+    // Загружаем первый этаж по умолчанию
+    switchFloor({{ floors.0 }});
+});
+</script>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.map-container {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 30px;
+    position: relative;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.map-svg {
+    width: 100%;
+    height: auto;
+    min-height: 600px;
+}
+
+.map-polygon {
+    fill: var(--color-accent);
+    stroke: #fff;
+    stroke-width: 2;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.map-polygon:hover {
+    fill: var(--color-accent-hover);
+    stroke-width: 3;
+}
+
+.map-polygon.highlighted {
+    fill: #ff6b6b;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.floor-selector {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.floor-btn {
+    padding: 12px 24px;
+    background: #fff;
+    border: 2px solid var(--color-border);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.floor-btn:hover,
+.floor-btn.active {
+    background: var(--color-accent);
+    color: #fff;
+    border-color: var(--color-accent);
+}
+
+.tenant-info-panel {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    max-width: 300px;
+    z-index: 10;
+}
+
+.map-legend {
+    margin-top: 30px;
+}
+
+.legend-items {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-color {
+    width: 30px;
+    height: 20px;
+    border-radius: 4px;
+}
+</style>
+{% endblock %}
+

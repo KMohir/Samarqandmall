@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{{ tenant.name }} - Samarqand City Mall{% endblock %}
+{% block meta_description %}{{ tenant.short_description|default:tenant.meta_description }}{% endblock %}
+
+{% block content %}
+<section class="tenant-detail section">
+    <div class="container">
+        <!-- Breadcrumbs -->
+        <nav class="breadcrumbs">
+            <a href="{% url 'content:home' %}">{% trans "Главная" %}</a> /
+            <a href="{{ tenant.get_absolute_url }}">{{ tenant.name }}</a>
+        </nav>
+        
+        <div class="tenant-detail__wrapper">
+            <!-- Left Column: Gallery -->
+            <div class="tenant-detail__gallery">
+                <div class="main-image">
+                    <img src="{{ tenant.logo.url }}" alt="{{ tenant.name }}" id="mainImage">
+                </div>
+                {% if tenant.gallery_images.all %}
+                <div class="gallery-thumbs">
+                    {% for image in tenant.gallery_images.all %}
+                    <div class="thumb" onclick="changeImage('{{ image.image.url }}')">
+                        <img src="{{ image.image.url }}" alt="{{ image.caption }}">
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            
+            <!-- Right Column: Info -->
+            <div class="tenant-detail__info">
+                <h1 class="tenant-detail__name">{{ tenant.name }}</h1>
+                
+                <div class="tenant-detail__meta">
+                    <span class="badge">{{ tenant.get_tenant_type_display }}</span>
+                    <span class="floor">{% trans "Этаж" %}: {{ tenant.floor }}</span>
+                </div>
+                
+                {% if tenant.categories.all %}
+                <div class="tenant-detail__categories">
+                    {% for category in tenant.categories.all %}
+                    <span class="category-tag">{{ category.name }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                
+                <div class="tenant-detail__description">
+                    {{ tenant.description|safe }}
+                </div>
+                
+                <!-- Contact Info -->
+                <div class="tenant-detail__contacts">
+                    {% if tenant.phone_number %}
+                    <p><strong>{% trans "Телефон" %}:</strong> <a href="tel:{{ tenant.phone_number }}">{{ tenant.phone_number }}</a></p>
+                    {% endif %}
+                    
+                    {% if tenant.website %}
+                    <p><strong>{% trans "Веб-сайт" %}:</strong> <a href="{{ tenant.website }}" target="_blank">{{ tenant.website }}</a></p>
+                    {% endif %}
+                    
+                    {% if tenant.working_hours %}
+                    <p><strong>{% trans "Часы работы" %}:</strong></p>
+                    <ul class="working-hours">
+                        {% for day, hours in tenant.working_hours.items %}
+                        <li>{{ day }}: {{ hours }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+                
+                <div class="tenant-detail__actions">
+                    <a href="{% url 'content:scheme' %}?location={{ tenant.map_id }}" class="btn btn--primary">
+                        {% trans "Показать на карте" %}
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Promotions -->
+        {% if active_promotions %}
+        <div class="tenant-promotions">
+            <h2>{% trans "Акции и предложения" %}</h2>
+            <div class="promotions__grid">
+                {% for promo in active_promotions %}
+                <div class="promo-card">
+                    <div class="promo-card__image">
+                        <img src="{{ promo.image.url }}" alt="{{ promo.title }}">
+                        {% if promo.discount_percentage %}
+                        <span class="promo-card__badge">-{{ promo.discount_percentage }}%</span>
+                        {% endif %}
+                    </div>
+                    <div class="promo-card__content">
+                        <h3>{{ promo.title }}</h3>
+                        <p>{{ promo.description|safe|truncatewords:30 }}</p>
+                        <p class="promo-card__dates">
+                            {% trans "до" %} {{ promo.end_date|date:"d.m.Y" }}
+                        </p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Similar Tenants -->
+        {% if similar_tenants %}
+        <div class="similar-tenants">
+            <h2>{% trans "Похожие магазины" %}</h2>
+            <div class="tenants__grid">
+                {% for similar in similar_tenants %}
+                <div class="tenant-card">
+                    <a href="{{ similar.get_absolute_url }}" class="tenant-card__link">
+                        <div class="tenant-card__logo">
+                            <img src="{{ similar.logo.url }}" alt="{{ similar.name }}">
+                        </div>
+                        <h3 class="tenant-card__name">{{ similar.name }}</h3>
+                        <p class="tenant-card__floor">{% trans "Этаж" %} {{ similar.floor }}</p>
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<script>
+function changeImage(url) {
+    document.getElementById('mainImage').src = url;
+}
+</script>
+{% endblock %}
+

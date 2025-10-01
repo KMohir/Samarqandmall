@@ -1,0 +1,177 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% trans "Парковка" %} - Samarqand City Mall{% endblock %}
+
+{% block content %}
+<section class="parking section">
+    <div class="container">
+        <h1 class="page-title">{% trans "Парковка" %}</h1>
+        
+        <div class="parking__intro">
+            <p>{% trans "Удобная и безопасная парковка для посетителей торгового центра. Более 1000 парковочных мест на 3 уровнях." %}</p>
+        </div>
+        
+        <!-- Parking Rates -->
+        <div class="parking-rates">
+            <h2>{% trans "Тарифы" %}</h2>
+            <div class="rates-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>{% trans "Время" %}</th>
+                            <th>{% trans "Стоимость" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for rate in parking_rates %}
+                        <tr>
+                            <td>{{ rate.duration }}</td>
+                            <td><strong>{{ rate.price }}</strong></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Features -->
+        <div class="parking-features">
+            <h2>{% trans "Преимущества нашей парковки" %}</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚗</div>
+                    <h3>{% trans "Более 1000 мест" %}</h3>
+                    <p>{% trans "Просторная парковка на 3 уровнях" %}</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>{% trans "24/7 Охрана" %}</h3>
+                    <p>{% trans "Круглосуточная охрана и видеонаблюдение" %}</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">♿</div>
+                    <h3>{% trans "Для людей с ОВЗ" %}</h3>
+                    <p>{% trans "Специальные места для людей с ограниченными возможностями" %}</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>{% trans "Зарядка электромобилей" %}</h3>
+                    <p>{% trans "Станции для зарядки электромобилей" %}</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Rules -->
+        <div class="parking-rules">
+            <h2>{% trans "Правила парковки" %}</h2>
+            <ul>
+                <li>{% trans "Парковка осуществляется только на размеченных местах" %}</li>
+                <li>{% trans "Максимальная скорость на парковке - 10 км/ч" %}</li>
+                <li>{% trans "Запрещено мыть автомобили на территории парковки" %}</li>
+                <li>{% trans "Администрация не несет ответственности за ценные вещи в автомобиле" %}</li>
+                <li>{% trans "При утере парковочного талона взимается плата за сутки" %}</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<style>
+.parking__intro {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 60px;
+    font-size: 20px;
+    color: var(--color-text-secondary);
+}
+
+.parking-rates {
+    margin: 60px 0;
+}
+
+.rates-table {
+    max-width: 600px;
+    margin: 30px auto;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.rates-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.rates-table th,
+.rates-table td {
+    padding: 20px;
+    text-align: left;
+}
+
+.rates-table th {
+    background: var(--color-accent);
+    color: #fff;
+}
+
+.rates-table tbody tr:nth-child(even) {
+    background: var(--color-bg-primary);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.feature-card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.feature-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.parking-rules {
+    margin-top: 60px;
+    background: #fff;
+    padding: 40px;
+    border-radius: 8px;
+}
+
+.parking-rules ul {
+    list-style: none;
+    padding: 0;
+}
+
+.parking-rules li {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--color-border);
+    padding-left: 30px;
+    position: relative;
+}
+
+.parking-rules li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+    font-weight: bold;
+}
+
+.parking-rules li:last-child {
+    border-bottom: none;
+}
+</style>
+{% endblock %}
+

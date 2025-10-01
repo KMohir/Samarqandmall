@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% trans "Новости" %} - Samarqand City Mall{% endblock %}
+
+{% block content %}
+<section class="news-list section">
+    <div class="container">
+        <h1 class="page-title">{% trans "Новости и события" %}</h1>
+        
+        <!-- Featured News -->
+        {% if featured_news %}
+        <div class="featured-news">
+            {% for news in featured_news %}
+            <article class="featured-news-card">
+                <a href="{{ news.get_absolute_url }}">
+                    <div class="featured-news-card__image">
+                        <img src="{{ news.image.url }}" alt="{{ news.title }}">
+                    </div>
+                    <div class="featured-news-card__content">
+                        <time class="news-card__date">{{ news.publish_date|date:"d.m.Y" }}</time>
+                        <h2 class="featured-news-card__title">{{ news.title }}</h2>
+                        <p class="featured-news-card__excerpt">{{ news.short_description }}</p>
+                    </div>
+                </a>
+            </article>
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        <!-- Category Filter -->
+        <div class="news-filters">
+            <a href="{% url 'content:news_list' %}" 
+               class="filter-tag {% if not current_category %}active{% endif %}">
+                {% trans "Все новости" %}
+            </a>
+            {% for category in categories %}
+            <a href="?category={{ category.slug }}" 
+               class="filter-tag {% if current_category == category.slug %}active{% endif %}">
+                {{ category.name }}
+            </a>
+            {% endfor %}
+        </div>
+        
+        <!-- News Grid -->
+        <div class="news__grid">
+            {% for news in news_list %}
+            <article class="news-card">
+                <a href="{{ news.get_absolute_url }}" class="news-card__link">
+                    <div class="news-card__image">
+                        <img src="{{ news.image.url }}" alt="{{ news.title }}">
+                    </div>
+                    <div class="news-card__content">
+                        <time class="news-card__date">{{ news.publish_date|date:"d.m.Y" }}</time>
+                        <h3 class="news-card__title">{{ news.title }}</h3>
+                        <p class="news-card__excerpt">{{ news.short_description|truncatewords:25 }}</p>
+                        {% if news.category %}
+                        <span class="news-card__category">{{ news.category.name }}</span>
+                        {% endif %}
+                    </div>
+                </a>
+            </article>
+            {% empty %}
+            <div class="empty-state">
+                <p>{% trans "Новостей пока нет." %}</p>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Pagination -->
+        {% if is_paginated %}
+        <div class="pagination">
+            {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}" class="pagination__link">
+                ← {% trans "Предыдущая" %}
+            </a>
+            {% endif %}
+            
+            <span class="pagination__info">
+                {% trans "Страница" %} {{ page_obj.number }} {% trans "из" %} {{ page_obj.paginator.num_pages }}
+            </span>
+            
+            {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}" class="pagination__link">
+                {% trans "Следующая" %} →
+            </a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+
